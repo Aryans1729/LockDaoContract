@@ -7,6 +7,10 @@ const { expect } = require("chai");
 const { ethers } = require("hardhat");
 
 describe("LiquidityLock", function () {
+  // NOTE: all fixture-style helpers below are regular async functions on purpose.
+  // Using loadFixture inside another fixture snapshot causes InvalidSnapshot errors,
+  // so each helper composes other helpers via direct calls instead of nested loadFixture.
+
   const RektHolders = async () => {
     const [owner, firstAccount, secondAccount, treasury] =
       await ethers.getSigners();
@@ -171,7 +175,7 @@ describe("LiquidityLock", function () {
       const proposalReason =
         "0x68656c6c6f000000000000000000000000000000000000000000000000000000";
       const { ll, _numLLT, ownerLiquidity, tokenAmount, token, firstAccount } =
-        await liquidityLocked();
+        await liquidityLocked(); // reuse the direct helper to avoid nested snapshots
 
       const _numProposal = await ll.numProposals();
       await ll.connect(ownerLiquidity).createProposal(_numLLT, proposalReason);
@@ -272,7 +276,7 @@ describe("LiquidityLock", function () {
 
     const proposalVotedNay = async () => {
       const { firstAccount, secondAccount } = await RektHolders();
-      const { ll, _numProposal, tokenAmount, token, _numLLT, ownerLiquidity } = await ProposalCreated();
+      const { ll, _numProposal, tokenAmount, token, _numLLT, ownerLiquidity } = await ProposalCreated(); // includes the lock state so we do not redeploy later
 
       const NAY = 1;
       const WEEK = 604_800;

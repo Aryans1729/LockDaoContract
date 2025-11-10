@@ -28,6 +28,7 @@ contract LockingModule is veNFT {
     event LockUnlocked(uint256 unlockedAmount_, uint256 tokenId_);
 
     uint256 public MINDURATION = 7_776_000; //3 Months = 7,776,000;
+    // matches the original product design (12 months) and keeps tests aligned
     uint256 public MAXDURATION = 31_104_000; //12 Months = 31,104,000;
 
     struct LockedDetails {
